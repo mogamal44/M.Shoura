@@ -104,7 +104,15 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-bg-dark font-sans text-text-dim flex" dir="rtl">
-      {/* ... existing sidebar code ... */}
+      {/* Mobile Sidebar Toggle */}
+      <button 
+        onClick={() => setSidebarOpen(true)}
+        className="lg:hidden fixed top-4 right-4 z-50 p-3 bg-accent-teal text-bg-dark rounded-xl shadow-lg hover:bg-accent-cyan transition-colors"
+      >
+        <Menu className="w-6 h-6" />
+      </button>
+
+      {/* Sidebar Navigation */}
       <aside className={`
         fixed inset-y-0 right-0 z-40 w-72 bg-card-dark border-l border-accent-teal/20 transform transition-transform duration-500 ease-in-out
         lg:relative lg:translate-x-0
@@ -151,22 +159,19 @@ export default function App() {
           </nav>
 
           <div className="p-8 m-6 bg-accent-teal/5 rounded-2xl border border-accent-teal/10">
-            <div className="text-[10px] text-accent-teal/70 font-bold uppercase tracking-widest mb-3">حالة إعداد التقرير</div>
+            <div className="text-[10px] text-accent-teal/70 font-bold uppercase tracking-widest mb-3">الباحث المعتمد</div>
+            <div className="text-white font-black text-sm tracking-wide leading-tight mb-4">
+              الرائد محمد عبد الحكيم الشورة
+            </div>
             <div className="flex items-center gap-3">
-              <div className="flex-1 bg-bg-dark h-2 rounded-full overflow-hidden border border-white/5">
+              <div className="flex-1 bg-bg-dark h-1.5 rounded-full overflow-hidden border border-white/5">
                 <motion.div 
                   initial={{ width: 0 }}
                   animate={{ width: '100%' }}
                   className="bg-accent-cyan h-full shadow-[0_0_10px_2px_rgba(102,252,241,0.2)]"
                 />
               </div>
-              <span className="text-xs font-bold text-white tracking-widest leading-none">100%</span>
-            </div>
-            <div className="mt-6 pt-4 border-t border-white/5">
-              <div className="text-[10px] text-accent-teal/50 mb-1">إعداد</div>
-              <div className="text-white font-black text-sm tracking-wide leading-tight">
-                الرائد محمد عبد الحكيم الشورة
-              </div>
+              <span className="text-[10px] font-bold text-white tracking-widest">100%</span>
             </div>
           </div>
         </div>
@@ -183,10 +188,10 @@ export default function App() {
               </h1>
               <p className="text-accent-teal/70 mt-1 font-bold text-xs uppercase tracking-tighter">Strategic Logistic Administrative Development Platform</p>
             </div>
-            <div className="hidden md:flex items-center gap-4 py-2 px-4 bg-bg-dark/40 rounded-xl border border-white/5">
-              <div className="text-left">
-                <p className="text-xs font-bold text-white mb-0.5">الباحث المسؤول</p>
-                <p className="text-[10px] text-accent-teal/60 text-right">قوة التأمين الاستراتيجي</p>
+            <div className="hidden md:flex items-center gap-4 py-2 px-6 bg-accent-teal/5 rounded-2xl border border-accent-teal/20">
+              <div className="text-right">
+                <p className="text-xs font-black text-accent-cyan mb-0.5">تصميم وإعداد</p>
+                <p className="text-sm font-black text-white">الرائد محمد عبد الحكيم الشورة</p>
               </div>
               <div className="w-10 h-10 rounded-lg border border-accent-teal/30 bg-card-dark flex items-center justify-center overflow-hidden">
                 <Award className="w-6 h-6 text-accent-cyan" />
@@ -239,7 +244,7 @@ export default function App() {
                           animate={{ height: expandedId === item.id ? 'auto' : '0', opacity: expandedId === item.id ? 1 : 0 }}
                           className="overflow-hidden"
                         >
-                          <p className="text-text-dim leading-relaxed font-medium pt-2 border-t border-white/5 mt-2">
+                          <p className="text-text-dim leading-relaxed font-medium pt-4 border-t border-white/5 mt-2">
                             {item.desc}
                           </p>
                         </motion.div>
@@ -324,59 +329,72 @@ export default function App() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -30 }}
-                  className="max-w-4xl mx-auto"
+                  className="max-w-4xl mx-auto pb-12"
                 >
                   <div className="bg-card-dark rounded-[3rem] shadow-[0_30px_100px_rgba(0,0,0,0.5)] overflow-hidden border border-accent-teal/20">
                     <div className="h-4 bg-gradient-to-l from-accent-teal to-accent-cyan" />
-                    <div className="p-12 lg:p-20 space-y-12 text-center">
+                    <div className="p-10 lg:p-16 space-y-12 text-center">
                       <div className="inline-block px-6 py-2 bg-accent-teal/10 border border-accent-teal/20 rounded-xl text-accent-cyan text-xs font-black tracking-[0.3em] uppercase">
-                        خاتمة البحث النهائي
+                        الخاتمة والشكر والتقدير
                       </div>
                       
-                      <blockquote className="text-3xl lg:text-4xl font-black text-white leading-tight tracking-tight italic">
+                      <blockquote className="text-2xl lg:text-4xl font-black text-white leading-tight tracking-tight italic">
                         "في نهاية هذا البحث أتمنى من الله العلي القدير أن أكون قد وفقت في تناول النقاط البحثية بالأسلوب الملائم لتحقيق الهدف منه..."
                       </blockquote>
 
                       <div className="bg-bg-dark/50 rounded-3xl p-10 text-right space-y-8 border border-white/5 shadow-inner">
-                        <div className="flex items-center gap-3 mb-4">
-                           <div className="w-1 h-8 bg-accent-teal rounded-full" />
-                           <p className="text-text-dim/80 leading-relaxed font-bold">
-                             ختاماً أتقدم بالشكر والعرفان للسادة أعضاء هيئة التدريس بكلية القادة والأركان، وأخص بالشكر كلاً من:
-                           </p>
-                        </div>
+                        <p className="text-text-dim/80 leading-relaxed font-bold border-r-2 border-accent-teal px-4">
+                          ختاماً أتقدم بالشكر والعرفان للسادة أعضاء هيئة التدريس بكلية القادة والأركان، وأخص بالشكر والتقدير :
+                        </p>
                         
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                          <div className="p-8 border border-accent-teal/10 rounded-2xl bg-card-dark shadow-lg relative group">
-                            <div className="absolute top-4 left-4 opacity-10"><Award className="w-12 h-12" /></div>
-                            <div className="text-[10px] text-accent-teal/60 font-black mb-2 uppercase tracking-widest">مشرف البحث</div>
-                            <div className="text-2xl font-black text-white group-hover:text-accent-cyan transition-colors uppercase leading-tight">اللواء أ ح م / صالح الدين دسوقي عباس</div>
+                        <div className="grid grid-cols-1 gap-6">
+                          {/* مدير الكلية */}
+                          <div className="p-8 border border-accent-cyan/20 rounded-2xl bg-accent-teal/5 shadow-lg text-center relative group">
+                            <div className="absolute top-4 right-4 opacity-10"><Award className="w-12 h-12 text-accent-cyan" /></div>
+                            <div className="text-[10px] text-accent-cyan font-black mb-2 uppercase tracking-widest leading-none">مدير كلية القادة والأركان</div>
+                            <div className="text-2xl font-black text-white uppercase leading-tight">السيـد اللواء أ ح د / باسم السيد البرجيسي</div>
                           </div>
-                          <div className="p-8 border border-accent-teal/10 rounded-2xl bg-card-dark shadow-lg relative group">
-                            <div className="absolute top-4 left-4 opacity-10"><Shield className="w-12 h-12" /></div>
-                            <div className="text-[10px] text-accent-teal/60 font-black mb-2 uppercase tracking-widest">مراجع البحث</div>
-                            <div className="text-2xl font-black text-white group-hover:text-accent-cyan transition-colors uppercase leading-tight">العقيد أ ح / محمد عوض صبحى عبدالقادر</div>
+
+                          {/* لجنة المناقشة */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="p-8 border border-accent-teal/10 rounded-2xl bg-card-dark shadow-md hover:border-accent-teal/30 transition-colors">
+                              <div className="text-[10px] text-accent-teal/60 font-black mb-2 uppercase tracking-widest">رئيس لجنة المناقشة</div>
+                              <div className="text-xl font-black text-white leading-tight">السيد الواء أ ح م / أشــــرف أحمــد جاد الله</div>
+                            </div>
+                            <div className="p-8 border border-accent-teal/10 rounded-2xl bg-card-dark shadow-md hover:border-accent-teal/30 transition-colors">
+                              <div className="text-[10px] text-accent-teal/60 font-black mb-2 uppercase tracking-widest">عضو لجنة المناقشة</div>
+                              <div className="text-xl font-black text-white leading-tight">السيد العقيد أ ح / نـادر مختـار السيد متولى</div>
+                            </div>
+                            <div className="p-8 border border-accent-teal/10 rounded-2xl bg-card-dark shadow-md hover:border-accent-teal/30 transition-colors">
+                              <div className="text-[10px] text-accent-teal/60 font-black mb-2 uppercase tracking-widest">مشرف البحث</div>
+                              <div className="text-xl font-black text-white leading-tight">اللواء أ ح م / صالح الدين دسوقي عباس</div>
+                            </div>
+                            <div className="p-8 border border-accent-teal/10 rounded-2xl bg-card-dark shadow-md hover:border-accent-teal/30 transition-colors">
+                              <div className="text-[10px] text-accent-teal/60 font-black mb-2 uppercase tracking-widest">مراجع البحث</div>
+                              <div className="text-xl font-black text-white leading-tight">العقيد أ ح / محمد عوض صبحى عبدالقادر</div>
+                            </div>
                           </div>
                         </div>
                       </div>
 
-                      <div className="pt-12 border-t border-white/5 space-y-10 group">
-                        <div className="flex flex-col items-center gap-2">
-                           <div className="w-2 h-2 rounded-full bg-accent-cyan animate-pulse shadow-[0_0_15px_rgba(102,252,241,1)]" />
+                      <div className="pt-12 border-t border-white/5 space-y-12">
+                        <div className="flex flex-col items-center gap-4">
+                           <div className="w-2 h-2 rounded-full bg-accent-cyan shadow-[0_0_20px_rgba(102,252,241,1)]" />
                            <p className="text-accent-cyan font-black text-3xl tracking-widest">
                              بسم الله الرحمن الرحيم
                            </p>
                         </div>
                         
-                        <p className="text-white font-bold leading-loose text-2xl lg:text-3xl max-w-2xl mx-auto tracking-tight">
+                        <p className="text-white font-black leading-loose text-2xl lg:text-4xl max-w-2xl mx-auto tracking-tight">
                           «لا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ...»
                           <br />
                           <span className="text-white/20 text-sm font-mono mt-4 block">[سورة البقرة: 286]</span>
                         </p>
                         
-                        <div className="mt-16 pt-16 flex flex-col items-center">
-                          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-accent-teal/40 to-transparent mb-8 rounded-full" />
-                          <div className="text-accent-teal/50 text-[10px] mb-2 uppercase font-black tracking-[0.4em]">الباحث المعد للدراسة</div>
-                          <div className="text-4xl font-black text-white tracking-widest bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
+                        <div className="mt-20 pt-20 flex flex-col items-center relative">
+                          <div className="absolute top-0 w-32 h-1 bg-gradient-to-r from-transparent via-accent-teal/50 to-transparent rounded-full" />
+                          <div className="text-accent-teal/50 text-xs mb-3 uppercase font-black tracking-[0.4em]">إعداد الباحث</div>
+                          <div className="text-5xl font-black text-white tracking-widest bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
                             الرائد محمد عبد الحكيم الشورة
                           </div>
                         </div>
