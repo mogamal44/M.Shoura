@@ -94,7 +94,7 @@ const RECOMMENDATIONS = [
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'suggestions' | 'recommendations' | 'conclusion'>('suggestions');
+  const [activeTab, setActiveTab] = useState<'researcher' | 'importance' | 'methodology' | 'chapter1' | 'chapter2' | 'chapter3' | 'suggestions' | 'recommendations' | 'conclusion'>('researcher');
   const [isSidebarOpen, setSidebarOpen] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
@@ -134,7 +134,49 @@ export default function App() {
             </button>
           </div>
 
-          <nav className="flex-1 p-4 lg:p-6 space-y-2 lg:space-y-3 mt-4">
+          <nav className="flex-1 p-4 lg:p-6 space-y-2 lg:space-y-3 mt-4 overflow-y-auto max-h-[calc(100vh-320px)] scrollbar-hide">
+            <button 
+              onClick={() => { setActiveTab('researcher'); setSidebarOpen(false); setExpandedId(null); }}
+              className={`w-full flex items-center gap-4 px-4 lg:px-5 py-3 lg:py-4 rounded-xl transition-all duration-300 ${activeTab === 'researcher' ? 'bg-accent-teal/15 text-accent-cyan border border-accent-teal/20' : 'hover:bg-white/5 text-text-dim/60 hover:text-text-dim'}`}
+            >
+              <div className={`w-2 h-2 rounded-full transition-colors ${activeTab === 'researcher' ? 'bg-accent-cyan shadow-[0_0_8px_rgba(102,252,241,0.5)]' : 'bg-transparent border border-accent-teal/40'}`}></div>
+              <span className="font-bold tracking-wide text-sm lg:text-base">تقديم الباحث</span>
+            </button>
+            <button 
+              onClick={() => { setActiveTab('importance'); setSidebarOpen(false); setExpandedId(null); }}
+              className={`w-full flex items-center gap-4 px-4 lg:px-5 py-3 lg:py-4 rounded-xl transition-all duration-300 ${activeTab === 'importance' ? 'bg-accent-teal/15 text-accent-cyan border border-accent-teal/20' : 'hover:bg-white/5 text-text-dim/60 hover:text-text-dim'}`}
+            >
+              <div className={`w-2 h-2 rounded-full transition-colors ${activeTab === 'importance' ? 'bg-accent-cyan shadow-[0_0_8px_rgba(102,252,241,0.5)]' : 'bg-transparent border border-accent-teal/40'}`}></div>
+              <span className="font-bold tracking-wide text-sm lg:text-base">أهمية البحث</span>
+            </button>
+            <button 
+              onClick={() => { setActiveTab('methodology'); setSidebarOpen(false); setExpandedId(null); }}
+              className={`w-full flex items-center gap-4 px-4 lg:px-5 py-3 lg:py-4 rounded-xl transition-all duration-300 ${activeTab === 'methodology' ? 'bg-accent-teal/15 text-accent-cyan border border-accent-teal/20' : 'hover:bg-white/5 text-text-dim/60 hover:text-text-dim'}`}
+            >
+              <div className={`w-2 h-2 rounded-full transition-colors ${activeTab === 'methodology' ? 'bg-accent-cyan shadow-[0_0_8px_rgba(102,252,241,0.5)]' : 'bg-transparent border border-accent-teal/40'}`}></div>
+              <span className="font-bold tracking-wide text-sm lg:text-base">منهج البحث</span>
+            </button>
+            <button 
+              onClick={() => { setActiveTab('chapter1'); setSidebarOpen(false); setExpandedId(null); }}
+              className={`w-full flex items-center gap-4 px-4 lg:px-5 py-3 lg:py-4 rounded-xl transition-all duration-300 ${activeTab === 'chapter1' ? 'bg-accent-teal/15 text-accent-cyan border border-accent-teal/20' : 'hover:bg-white/5 text-text-dim/60 hover:text-text-dim'}`}
+            >
+              <div className={`w-2 h-2 rounded-full transition-colors ${activeTab === 'chapter1' ? 'bg-accent-cyan shadow-[0_0_8px_rgba(102,252,241,0.5)]' : 'bg-transparent border border-accent-teal/40'}`}></div>
+              <span className="font-bold tracking-wide text-sm lg:text-base">الفصل الأول</span>
+            </button>
+            <button 
+              onClick={() => { setActiveTab('chapter2'); setSidebarOpen(false); setExpandedId(null); }}
+              className={`w-full flex items-center gap-4 px-4 lg:px-5 py-3 lg:py-4 rounded-xl transition-all duration-300 ${activeTab === 'chapter2' ? 'bg-accent-teal/15 text-accent-cyan border border-accent-teal/20' : 'hover:bg-white/5 text-text-dim/60 hover:text-text-dim'}`}
+            >
+              <div className={`w-2 h-2 rounded-full transition-colors ${activeTab === 'chapter2' ? 'bg-accent-cyan shadow-[0_0_8px_rgba(102,252,241,0.5)]' : 'bg-transparent border border-accent-teal/40'}`}></div>
+              <span className="font-bold tracking-wide text-sm lg:text-base">الفصل الثاني</span>
+            </button>
+            <button 
+              onClick={() => { setActiveTab('chapter3'); setSidebarOpen(false); setExpandedId(null); }}
+              className={`w-full flex items-center gap-4 px-4 lg:px-5 py-3 lg:py-4 rounded-xl transition-all duration-300 ${activeTab === 'chapter3' ? 'bg-accent-teal/15 text-accent-cyan border border-accent-teal/20' : 'hover:bg-white/5 text-text-dim/60 hover:text-text-dim'}`}
+            >
+              <div className={`w-2 h-2 rounded-full transition-colors ${activeTab === 'chapter3' ? 'bg-accent-cyan shadow-[0_0_8px_rgba(102,252,241,0.5)]' : 'bg-transparent border border-accent-teal/40'}`}></div>
+              <span className="font-bold tracking-wide text-sm lg:text-base">الفصل الثالث</span>
+            </button>
             <button 
               onClick={() => { setActiveTab('suggestions'); setSidebarOpen(false); setExpandedId(null); }}
               className={`w-full flex items-center gap-4 px-4 lg:px-5 py-3 lg:py-4 rounded-xl transition-all duration-300 ${activeTab === 'suggestions' ? 'bg-accent-teal/15 text-accent-cyan border border-accent-teal/20' : 'hover:bg-white/5 text-text-dim/60 hover:text-text-dim'}`}
@@ -204,6 +246,280 @@ export default function App() {
         <div className="flex-1 overflow-y-auto p-4 md:p-8 lg:p-12">
           <div className="max-w-6xl mx-auto">
             <AnimatePresence mode="wait">
+              {activeTab === 'researcher' && (
+                <motion.section 
+                  key="researcher"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="space-y-8"
+                >
+                  <div className="flex items-center gap-4 lg:gap-5 border-r-4 border-accent-teal pr-4 lg:pr-6 py-2">
+                    <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-accent-teal/10 flex items-center justify-center text-accent-teal shadow-inner border border-accent-teal/10">
+                      <Award className="w-6 h-6 lg:w-8 lg:h-8 text-accent-cyan" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl lg:text-2xl font-black text-white tracking-tight">تقديم الباحث</h2>
+                      <p className="text-accent-teal/50 font-bold text-[10px] lg:text-xs uppercase tracking-[0.2em]">بيانات الباحث المعد للدراسة</p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="bg-card-dark p-8 rounded-3xl border border-accent-teal/10 shadow-xl space-y-6">
+                      <div className="flex items-center justify-between border-b border-white/5 pb-4">
+                        <span className="text-accent-teal/60 font-bold">الرتبــــــــة</span>
+                        <span className="text-xl font-black text-white">رائـــــــــــــــــد</span>
+                      </div>
+                      <div className="flex items-center justify-between border-b border-white/5 pb-4">
+                        <span className="text-accent-teal/60 font-bold">الاســــــــــم</span>
+                        <span className="text-xl font-black text-white">محمد عبد الحكيم الشورة</span>
+                      </div>
+                      <div className="flex items-center justify-between border-b border-white/5 pb-4">
+                        <span className="text-accent-teal/60 font-bold">الـدولــــــــة</span>
+                        <span className="text-xl font-black text-white">جمهورية مصر العربية</span>
+                      </div>
+                      <div className="flex items-center justify-between border-b border-white/5 pb-4">
+                        <span className="text-accent-teal/60 font-bold">الســــــــلاح</span>
+                        <span className="text-xl font-black text-white">التعيينــــــــــــات</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-accent-teal/60 font-bold">الحالة الاجتماعية</span>
+                        <span className="text-xl font-black text-white">متزوج ويعول</span>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center justify-center p-4 bg-accent-teal/5 rounded-3xl border border-accent-teal/10">
+                      <div className="relative group w-full aspect-square md:aspect-auto md:h-full max-h-[400px] overflow-hidden rounded-2xl border-2 border-accent-teal/20">
+                        <img 
+                          src={`https://drive.google.com/uc?export=view&id=1lQxZjDz0VEd9wnHSdNl-5fPKBan_AgJz`}
+                          alt="الرائد محمد عبد الحكيم الشورة"
+                          className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
+                          referrerPolicy="no-referrer"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-bg-dark/80 via-transparent to-transparent" />
+                        <div className="absolute bottom-4 right-4 left-4 text-center">
+                          <p className="text-accent-cyan font-black text-sm tracking-widest uppercase mb-1">الرائد محمد الشورة</p>
+                          <div className="h-0.5 w-12 bg-accent-teal mx-auto rounded-full" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.section>
+              )}
+
+              {activeTab === 'importance' && (
+                <motion.section 
+                  key="importance"
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 20 }}
+                  className="space-y-8"
+                >
+                  <div className="flex items-center gap-4 lg:gap-5 border-r-4 border-accent-cyan pr-4 lg:pr-6 py-2">
+                    <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-accent-cyan/10 flex items-center justify-center text-accent-cyan shadow-inner border border-accent-cyan/10">
+                      <Zap className="w-6 h-6 lg:w-8 lg:h-8" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl lg:text-2xl font-black text-white tracking-tight">أهمية البحث</h2>
+                      <p className="text-accent-teal/50 font-bold text-[10px] lg:text-xs uppercase tracking-[0.2em]">لماذا تم إعداد هذه الدراسة؟</p>
+                    </div>
+                  </div>
+
+                  <div className="bg-card-dark p-10 lg:p-16 rounded-[2.5rem] border border-accent-teal/10 shadow-2xl relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-64 h-64 bg-accent-teal/5 rounded-full -mr-32 -mt-32 blur-3xl" />
+                    <p className="text-xl lg:text-3xl font-bold text-white leading-relaxed text-center relative z-10">
+                      "ترجع أهمية البحث إلى الوصول لأنسب أسلوب للتأمين الإدارى للنقـط والمواقع المنعـزلة للقـوات <span className="text-accent-cyan">(الدفاع الجوى - حرس الحدود)</span> لذا يجب إعطاء أهمية خاصة لهذه العناصر لما لها من أهمية خلال فترتى السلم والحرب."
+                    </p>
+                  </div>
+                </motion.section>
+              )}
+
+              {activeTab === 'methodology' && (
+                <motion.section 
+                  key="methodology"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  className="space-y-8"
+                >
+                  <div className="flex items-center gap-4 lg:gap-5 border-r-4 border-accent-teal pr-4 lg:pr-6 py-2">
+                    <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-accent-teal/10 flex items-center justify-center text-accent-teal shadow-inner border border-accent-teal/10">
+                      <FileText className="w-6 h-6 lg:w-8 lg:h-8 text-accent-cyan" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl lg:text-2xl font-black text-white tracking-tight">منهج البحث</h2>
+                      <p className="text-accent-teal/50 font-bold text-[10px] lg:text-xs uppercase tracking-[0.2em]">المصادر والمراجع الدراسية</p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="space-y-4">
+                      <h3 className="text-accent-cyan font-black text-sm uppercase tracking-widest mb-6">المكتبات المرجعية</h3>
+                      {[
+                        "مكتبة الأكاديمية العسكرية للدراسات العليا والاستراتيجية",
+                        "مكتبة كلية القادة والأركان",
+                        "مكتبة قيادة قوات الدفاع الجوى",
+                        "مكتبة قيادة قوات حرس الحدود"
+                      ].map((lib, i) => (
+                        <div key={i} className="p-5 bg-card-dark/50 border border-white/5 rounded-2xl flex items-center gap-4">
+                          <div className="w-10 h-10 rounded-xl bg-accent-teal/10 flex items-center justify-center text-accent-cyan font-mono font-bold">{i+1}</div>
+                          <span className="text-white font-bold">{lib}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="bg-accent-teal/5 border border-accent-teal/10 rounded-3xl p-8 flex flex-col justify-center text-center space-y-6">
+                      <div className="w-16 h-16 bg-accent-teal/20 rounded-full flex items-center justify-center mx-auto">
+                        <Menu className="w-8 h-8 text-accent-cyan" />
+                      </div>
+                      <h3 className="text-xl font-black text-white uppercase tracking-tight">الجلسات النقاشية</h3>
+                      <p className="text-text-dim/80 font-bold leading-relaxed">
+                        تمت مناقشة السادة المستشارين وأعضاء هيئة التدريس بكلية القادة والأركان للوصول إلى أدق النتائج المقترحة.
+                      </p>
+                    </div>
+                  </div>
+                </motion.section>
+              )}
+
+              {activeTab === 'chapter1' && (
+                <motion.section 
+                  key="chapter1"
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
+                  className="space-y-12"
+                >
+                  <div className="flex items-center gap-5 border-r-4 border-accent-teal pr-6 py-2">
+                    <div className="w-14 h-14 rounded-2xl bg-accent-teal/10 flex items-center justify-center text-accent-teal shadow-inner border border-accent-teal/10">
+                      <span className="text-2xl font-black text-accent-cyan">01</span>
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-black text-white tracking-tight">الفصل الأول</h2>
+                      <p className="text-accent-teal/50 font-bold text-xs uppercase tracking-[0.2em]">تعريف وخصائص المناطق المنعزلة</p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div className="bg-card-dark p-8 rounded-3xl border border-accent-teal/10 space-y-6">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="w-2 h-8 bg-accent-cyan rounded-full" />
+                        <h3 className="text-xl font-black text-white">أهم النقاط البحثية</h3>
+                      </div>
+                      <ul className="space-y-4">
+                        {[
+                          "تعريف وخصائص المناطق المنعزلة.",
+                          "العوامل المؤثرة على التأمين الإدارى للقوات.",
+                          "المتطلبات الإدارية لتنفيذ المهمة القتالية.",
+                          "التأثير المباشر للمهمة القتالية على التأمين الإدارى.",
+                          "التأثيرات الطبوغرافية على التأمين الإدارى.",
+                          "تأثير الأحوال الجوية على التأمين الإدارى القوات."
+                        ].map((point, i) => (
+                          <li key={i} className="flex items-start gap-3 group">
+                            <div className="w-5 h-5 rounded-full border border-accent-teal/30 flex items-center justify-center shrink-0 mt-1 transition-colors group-hover:border-accent-cyan">
+                              <div className="w-1.5 h-1.5 rounded-full bg-accent-teal group-hover:bg-accent-cyan transition-colors" />
+                            </div>
+                            <span className="text-text-dim font-bold transition-colors group-hover:text-white">{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="bg-bg-dark/40 p-8 rounded-3xl border border-white/5 space-y-6">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="w-2 h-8 bg-accent-teal rounded-full" />
+                        <h3 className="text-xl font-black text-white text-accent-teal">القســم الثانى: أساليب القتال</h3>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {[
+                          "أساليب استخدام قوات حرس الحدود",
+                          "الخصائص المميزة لقتال القوات الخاصة",
+                          "قواعد وأسس استخدام القوات الخاصة",
+                          "مهام وحدات الصاعقة في القتال",
+                          "مهام وحدات المظلات أثناء القتال",
+                          "مهام عناصر المراقبة الجوية بالنظر"
+                        ].map((task, i) => (
+                          <div key={i} className="p-4 bg-card-dark rounded-xl border border-accent-teal/5 hover:border-accent-teal/20 transition-all text-xs font-bold text-white leading-tight">
+                            {task}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </motion.section>
+              )}
+
+              {activeTab === 'chapter2' && (
+                <motion.section 
+                  key="chapter2"
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -30 }}
+                  className="space-y-12"
+                >
+                  <div className="flex items-center gap-5 border-r-4 border-accent-teal pr-6 py-2">
+                    <div className="w-14 h-14 rounded-2xl bg-accent-teal/10 flex items-center justify-center text-accent-teal shadow-inner border border-accent-teal/10">
+                      <span className="text-2xl font-black text-accent-cyan">02</span>
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-black text-white tracking-tight">الفصل الثاني</h2>
+                      <p className="text-accent-teal/50 font-bold text-xs uppercase tracking-[0.2em]">التحديات والصعوبات الراهنة</p>
+                    </div>
+                  </div>
+
+                  <div className="max-w-4xl bg-card-dark p-10 lg:p-16 rounded-[3rem] border border-accent-teal/20 shadow-2xl relative overflow-hidden mx-auto text-center">
+                    <div className="absolute top-0 right-0 w-full h-1 bg-gradient-to-l from-accent-teal to-accent-cyan" />
+                    <div className="inline-block px-5 py-1.5 bg-accent-teal/10 rounded-full text-accent-cyan text-[10px] font-black tracking-widest uppercase mb-8">القسم الرابع</div>
+                    <h3 className="text-3xl lg:text-4xl font-black text-white mb-8 leading-tight">
+                      التحديات والصعوبات التى تواجه التأمين الإدارى الحالى للوحدات التى تعمل بالمناطق المنعزلة
+                    </h3>
+                    <p className="text-text-dim text-lg font-bold leading-loose max-w-2xl mx-auto opacity-70">
+                      تحليل دقيق للوضع الراهن للوحدات الميدانية والصعوبات اللوجيستية التي تعيق كفاءة التأمين الإداري في البيئات القتالية المنعزلة.
+                    </p>
+                  </div>
+                </motion.section>
+              )}
+
+              {activeTab === 'chapter3' && (
+                <motion.section 
+                  key="chapter3"
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.05 }}
+                  className="space-y-12"
+                >
+                  <div className="flex items-center gap-5 border-r-4 border-accent-teal pr-6 py-2">
+                    <div className="w-14 h-14 rounded-2xl bg-accent-teal/10 flex items-center justify-center text-accent-teal shadow-inner border border-accent-teal/10">
+                      <span className="text-2xl font-black text-accent-cyan">03</span>
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-black text-white tracking-tight">الفصل الثالث</h2>
+                      <p className="text-accent-teal/50 font-bold text-xs uppercase tracking-[0.2em]">الرؤية المستقبلية والأسلوب الأنسب</p>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div className="bg-accent-teal/5 p-8 rounded-[2rem] border border-accent-teal/20 flex flex-col justify-between group hover:bg-accent-teal/10 transition-all">
+                      <div>
+                        <div className="text-[10px] text-accent-teal font-black mb-4 uppercase tracking-widest">القسم الخامس</div>
+                        <h4 className="text-2xl font-black text-white leading-tight mb-4 group-hover:text-accent-cyan transition-colors">أنسب أسلوب لتقديم التأمين الإدارى للوحدات التى تعمل بالمناطق المنعزلة</h4>
+                      </div>
+                      <div className="h-1 w-20 bg-accent-teal/30 rounded-full" />
+                    </div>
+
+                    <div className="bg-card-dark p-8 rounded-[2.5rem] border border-white/5 flex flex-col justify-between shadow-xl relative overflow-hidden group">
+                      <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-accent-cyan/5 rounded-full blur-2xl group-hover:bg-accent-cyan/10 transition-all" />
+                      <div>
+                        <div className="text-[10px] text-accent-cyan font-black mb-4 uppercase tracking-widest">القسم السادس (مثال تطبيقي)</div>
+                        <h4 className="text-2xl font-black text-white leading-tight mb-4">أسلوب التأمين الإدارى للواء مشاة ميكانيكى مستقل فى الدفاع عن مضيق جبلى</h4>
+                      </div>
+                      <div className="flex items-center gap-2 text-accent-cyan/50 text-[10px] font-black uppercase tracking-widest">
+                        <Shield className="w-4 h-4" />
+                        <span>دراسة تطبيقية ميدانية</span>
+                      </div>
+                    </div>
+                  </div>
+                </motion.section>
+              )}
+
               {activeTab === 'suggestions' && (
                 <motion.section 
                   key="suggestions"
